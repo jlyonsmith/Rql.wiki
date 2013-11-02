@@ -1,5 +1,8 @@
 The RQL binding to MongoDB supports the following operators and the MongoDB _dot notation_.
 
+#### Naming
+The MongoDB field `_id` (which is always present in documents) maps to the resource field `id`.
+
 #### Dot Notation
 
 The MongoDB compiler supports MongoDB's  _dot notation_ when for field identifiers. A dot (`.`) can be placed in an identifier to indicate a sub-document identifier or array index.  
@@ -99,10 +102,10 @@ Returns `true` if _all_ the `expr`'s evaluate to `true`, or are the constant val
 ##### or(`expr1`, `expr2`, …, `exprN`)
 Returns `true` if _any_ of the `expr`'s evaluate to `true`, or are the constant value `true`, `false` otherwise.
 
-##### inids(`field`, `resource`, `expr`)
+##### inids(`field`, `resource`, `query`)
 `inids` is a simple mechanism for doing _database joins_ across multiple resources that reference each other.
 
-`inids` performs an RQL query on another resource and returns a tuple of the unique id's for those resources. If `field` _is not_ an array `inids` returns `true` if the `field` contains an id in the tuple, otherwise `false`.
+`inids` performs a `query` on `resource` and returns a tuple of the `id` fields for those resources. If `field` _is not_ an array `inids` returns `true` if the `field` contains an id in the tuple, otherwise `false`.
 
 	inids(place, places, eq(region,'Seattle'))
 	
