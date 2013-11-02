@@ -10,13 +10,17 @@ An example RQL call appended to a typical REST API URL would be:
 	
 This would query the users resource collection for all resources where the `name` field is `John` and the `age` field has a numeric value > `18`.  
 
+RQL is is designed to be able to map to a variety of backend data sources by means of a _native binding_ to safely expose a subset of the native query language of the underlying database. It is designed for use with _relational data_.  Data is organized as _collections_ of _resources_.  A resource is equivalent to a database _document_ in no-SQL or _table row_ in SQL databases.  Each resource contains one or more _fields_, referred to as _columns_ in SQL databases.  Fields can contain _references_ to other resources.  
+
+#### Encoding
+
 RQL uses non-URI safe characters and so must be encoded to be URI safe before transmission. Spaces are allowed in the RQL expression, but not inside identifiers (operator or field names).
 
-RQL is is designed to be able to map to a variety of backend data sources by means of a _native compiler_ to safely expose a subset of the native query language of the underlying database.
+#### Identifiers 
 
-RQL is designed for use with relational data, where the data is organized as collections of _resources_.  A resources is equivalent to a database _document_ in no-SQL or _table row_ in SQL databases.  Each resource contains one or more _fields_, referred to as _columns_ in SQL databases.
+Fields are referenced by their name, or _identifier_.  Field identifiers must start with an alpha character and then one or more alphanumeric characters.  An identifier can either be for a field or for another resource collection.  Each resource is assumed to have a unique _id_, conventionally in a field with the name `id`.
 
-Fields are referenced by their name, or _identifier_.  Field identifiers must start with an alpha character and then one or more alphanumeric characters.  Some RQL operators, such as `where` take a resource identifier which refer to another resource collection in the API.
+#### Types 
 
 The syntax supports and range of data types.  These data types are a superset of those available in JSON & BSON, are mapped to equivalent data types in the underlying database where available.  Types that are not supported directly by JSON are encoded as JSON strings.
 
