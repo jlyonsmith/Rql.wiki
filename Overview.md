@@ -25,14 +25,30 @@ Fields are referenced by their name, or _identifier_.  Field identifiers must st
 The syntax supports and range of data types.  These data types are a superset of those available in JSON & BSON, are mapped to equivalent data types in the underlying database where available.  Types that are not supported directly by JSON are encoded as JSON strings.
 
 <table>
-<tr><th>RQL Type</th><th>JSON Type</th><th>.NET Type</th><th>BSON Type</th><th>RQL Example(s)</th></tr>
-<tr><td>Boolean</td><td>Boolean</td><td>Boolean</td><td>Boolean</td><td>true<br/>false</td></tr>
-<tr><td>Integer</td><td>Number</td><td>Int32</td><td>Number</td><td>123<br/>-57</td></tr>
-<tr><td>Double</td><td>Number</td><td>Double</td><td>Number</td><td>3.1415<br/>-0.17</td></tr>
-<tr><td>String</td><td>String</td><td>String</td><td>String</td><td>'The quick brown fox'</td></tr>
-<tr><td>Id</td><td>String</td><td>RqlId</td><td>ObjectId</td><td>'01abc57173deaf310e270'</td></tr>
-<tr><td>DateTime</td><td>String</td><td>RqlDateTime</td><td>String</td><td>'2013-11-01T17:15:30Z'</td></tr>
-<tr><td>Tuple</td><td>Array</td><td>Array<br/>List&lt;T&gt;</td><td>Array</td><td>(10,15,20,25)</td></tr>
+<tr>
+  <th>RQL Type</th><th>JSON Type</th><th>.NET Type</th><th>BSON Type</th><th>RQL Example(s)</th>
+</tr>
+<tr>
+  <td>Boolean</td><td>Boolean</td><td>Boolean</td><td>Boolean</td><td>true<br/>false</td>
+</tr>
+<tr>
+  <td>Integer</td><td>Number</td><td>Int32</td><td>Number</td><td>123<br/>-57</td>
+</tr>
+<tr>
+  <td>Double</td><td>Number</td><td>Double</td><td>Number</td><td>3.1415<br/>-0.17</td>
+</tr>
+<tr>
+  <td>String</td><td>String</td><td>String</td><td>String</td><td>'The quick brown fox'</td>
+</tr>
+<tr>
+  <td>Id</td><td>String</td><td>RqlId</td><td>ObjectId</td><td>'01abc57173deaf310e270'</td>
+</tr>
+<tr>
+  <td>DateTime</td><td>String</td><td>RqlDateTime</td><td>ISODate</td><td>'2013-11-01T17:15:30Z'</td>
+</tr>
+<tr>
+  <td>Tuple</td><td>Array</td><td>Array<br/>List&lt;T&gt;</td><td>Array</td><td>(10,15,20,25)</td>
+</tr>
 </table>
 
 All values in a tuple must be of the same type.
