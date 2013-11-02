@@ -1,7 +1,7 @@
 The RQL binding to MongoDB supports the following operators and the MongoDB _dot notation_.
 
 #### Naming
-The MongoDB field `_id` (which is always present in documents) maps to the resource field `id`.
+The MongoDB field `_id` (which is always present in documents) maps to the resource field `id`.  Identifiers used in RQL are case _insensitive_, even though MongoDB fields are case sensitive.
 
 #### Dot Notation
 
