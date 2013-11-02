@@ -1,3 +1,3 @@
-[[Overview]]
+1. [[Overview]]
 
-[[MongoDB Operators]]
+2. [[MongoDB Binding]]
