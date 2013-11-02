@@ -102,7 +102,7 @@ Returns `true` if _all_ the `expr`'s evaluate to `true`, or are the constant val
 ##### or(`expr1`, `expr2`, …, `exprN`)
 Returns `true` if _any_ of the `expr`'s evaluate to `true`, or are the constant value `true`, `false` otherwise.
 
-##### inqry(`field`, `resource`, `query`)
+##### inquery(`field`, `resource`, `query`)
 `inquery` is a simple mechanism for doing _database joins_ across multiple resources that reference each other.
 
 `inquery` performs a `query` on `resource` and returns a tuple of the `id` fields for the selected resources. If `field` _is not_ an array, `inquery` returns `true` if any `field` contains an id in the tuple, otherwise `false`.
