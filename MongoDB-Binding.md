@@ -102,18 +102,18 @@ Returns `true` if _all_ the `expr`'s evaluate to `true`, or are the constant val
 ##### or(`expr1`, `expr2`, …, `exprN`)
 Returns `true` if _any_ of the `expr`'s evaluate to `true`, or are the constant value `true`, `false` otherwise.
 
-##### inids(`field`, `resource`, `query`)
-`inids` is a simple mechanism for doing _database joins_ across multiple resources that reference each other.
+##### inqry(`field`, `resource`, `query`)
+`inquery` is a simple mechanism for doing _database joins_ across multiple resources that reference each other.
 
-`inids` performs a `query` on `resource` and returns a tuple of the `id` fields for those resources. If `field` _is not_ an array `inids` returns `true` if the `field` contains an id in the tuple, otherwise `false`.
+`inquery` performs a `query` on `resource` and returns a tuple of the `id` fields for the selected resources. If `field` _is not_ an array, `inquery` returns `true` if any `field` contains an id in the tuple, otherwise `false`.
 
-	inids(place, places, eq(region,'Seattle'))
+	inquery(place, places, eq(region,'Seattle'))
 	
 Selects resources where the `region` field referenced by the `place` field is equal to `'Seattle'`.
 
-If `field` _is_ an array, then `inids` returns `true` for resources for which `field` holds an array with at least one element from `tuple`, `false` otherwise.
+If `field` _is_ an array, `inquery` returns `true` for resources for which `field` holds an array with at least one element from the id tuple, `false` otherwise.
 
-	inids(myblogs, userblogs, in(tags, ('cooking')))
+	inquery(myblogs, userblogs, in(tags, ('cooking')))
 	
 Selects resources where the `userblogs` resources referenced by the `myblogs` field contain a `tags` array field containing an element `cooking`.
 
