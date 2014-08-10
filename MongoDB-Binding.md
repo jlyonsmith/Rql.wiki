@@ -105,19 +105,19 @@ Returns `true` if _any_ of the `expr`'s evaluate to `true`, or are the constant 
 ##### inquery(`field`, `resource`, `query`)
 `inquery` is a simple mechanism for doing _database joins_ across multiple resources that reference each other.
 
-`inquery` performs a `query` on `resource` and returns a tuple of the `id` fields for the selected resources. If `field` _is not_ an array, `inquery` returns `true` if any `field` contains an id in the tuple, otherwise `false`.
+`inquery` performs a `query` on `resource` and returns a tuple of the `id` fields for the selected resources. If `field` _is not_ an array, `inquery` returns `true` if any `field` contains an id in the tuple, otherwise `false`.  If `field` _is_ an array, `inquery` returns `true` for resources for which `field` holds an array with at least one element from the id tuple, `false` otherwise.
 
-Let's say the `place` field in our resource is a reference to into the `places` resources.  Each of the `places` resources contain a `region`, such as a city. To determine if this place is in the `Seattle` region the query would be:
+Example: The `place` field in our resource is a reference to into the `places` resources.  Each of the `places` resources contain a `region`, such as a city. To determine if this place is in the `Seattle` region the query would be:
 
 	inquery(place, places, eq(region,'Seattle'))
 	
-This first selects all the `places` resources where the `region` field equal to 'Seattle'. Then it simply becomes equivalent to an `in(field, ids)` operation, ultimately testing if the `place` is in Seattle.
+This first selects all the `places` resources where the `region` field is equal to 'Seattle'. Then it becomes equivalent to an `in(id, ($123, $456, $789, ...))` operation, ultimately testing if the `place` is in Seattle.
 
-If `field` _is_ an array, `inquery` returns `true` for resources for which `field` holds an array with at least one element from the id tuple, `false` otherwise.
+Example: The `myblogs` field contains an array of ids referencing the `userblogs` resource.  The query,
 
 	inquery(myblogs, userblogs, in(tags, ('cooking')))
 	
-Selects resources where the `userblogs` resources referenced by the `myblogs` field contain a `tags` array field containing an element `cooking`.
+Selects returns `true` if the `myblogs` field references any `userblogs` where the `tags` array field contains an element `cooking`.  In other words, identify all my cooking blogs. 
 
 ##### like(`field`, `string`)
 Returns `true` if the `field` contains a word that starts with `string`, `false` otherwise.  The match is case _sensitive_.
