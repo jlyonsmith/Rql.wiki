@@ -107,9 +107,11 @@ Returns `true` if _any_ of the `expr`'s evaluate to `true`, or are the constant 
 
 `inquery` performs a `query` on `resource` and returns a tuple of the `id` fields for the selected resources. If `field` _is not_ an array, `inquery` returns `true` if any `field` contains an id in the tuple, otherwise `false`.
 
+Let's say the `place` field in our resource is a reference to into the `places` resources.  Each of the `places` resources contain a `region`, such as a city. To determine if this place is in the `Seattle` region the query would be:
+
 	inquery(place, places, eq(region,'Seattle'))
 	
-Selects resources where the `region` field referenced by the `place` field is equal to `'Seattle'`.
+This first selects all the `places` resources where the `region` field equal to 'Seattle'. Then it simply becomes equivalent to an `in(field, ids)` operation, ultimately testing if the `place` is in Seattle.
 
 If `field` _is_ an array, `inquery` returns `true` for resources for which `field` holds an array with at least one element from the id tuple, `false` otherwise.
 
@@ -120,14 +122,14 @@ Selects resources where the `userblogs` resources referenced by the `myblogs` fi
 ##### like(`field`, `string`)
 Returns `true` if the `field` contains a word that starts with `string`, `false` otherwise.  The match is case _sensitive_.
 
-	starts(desc, 'Jo')
+	like(desc, 'Jo')
 	
 Returns resources if the `desc` field contains any words that start with the letters `'Jo'`
 
 ##### ilike(`field`, `string`)
 Returns `true` if the `field` contains a word that starts with `string`, `false` otherwise.  The match is case _insensitive_.
 
-	starts(desc, 'Jo')
+	ilike(desc, 'Jo')
 	
 Returns resources if the `desc` field contains any words that start with the letters `'Jo'`
 
