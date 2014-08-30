@@ -102,23 +102,6 @@ Returns `true` if _all_ the `expr`'s evaluate to `true`, or are the constant val
 ##### or(`expr1`, `expr2`, …, `exprN`)
 Returns `true` if _any_ of the `expr`'s evaluate to `true`, or are the constant value `true`, `false` otherwise.
 
-##### inquery(`field`, `resource`, `query`)
-`inquery` is a simple mechanism for doing _database joins_ across multiple resources that reference each other.
-
-`inquery` performs a `query` on `resource` and returns a tuple of the `id` fields for the selected resources. If `field` _is not_ an array, `inquery` returns `true` if any `field` contains an id in the tuple, otherwise `false`.  If `field` _is_ an array, `inquery` returns `true` for resources for which `field` holds an array with at least one element from the id tuple, `false` otherwise.
-
-Example: The `place` field in our resource is a reference into the `places` resources.  Each of the `places` resources contain a `city`. To determine if this place is in the `Seattle` region the query would be:
-
-	inquery(place, places, eq(city,'Seattle'))
-	
-This first selects all the `places` resources where the `city` field is equal to 'Seattle'. Then it becomes equivalent to an `in(id, ($123, $456, $789, ...))` operation, ultimately testing if the `place` is in Seattle.
-
-Example: The `myblogs` field contains an array of ids referencing the `userblogs` resource.  The query,
-
-	inquery(myblogs, userblogs, in(tags, ('cooking')))
-	
-Selects returns `true` if the `myblogs` field references any `userblogs` where the `tags` array field contains an element `cooking`.  In other words, identify all my cooking blogs. 
-
 ##### like(`field`, `string`)
 Returns `true` if the `field` contains a word that starts with `string`, `false` otherwise.  The match is case _sensitive_.
 
@@ -153,12 +136,16 @@ The sorting parameter in the MongoDB binding has the following syntax:
 
     name(1),age(-1)
 
-This would request the results by sorted by name in ascending order, then age in descending order.  No specified sort order returns the resources in `$natural` order.
+The syntax is the name of the field and 1 for ascending, -1 for descending.  This would request the results by sorted by name in ascending order, then age in descending order.  No specified sort order returns the resources in `$natural` order, or you can specify `$natural(1)`.
+
+See [MongoDB cursor.sort()](http://docs.mongodb.org/manual/reference/method/cursor.sort/) for more details and restrictions imposed by the MongoDB.
 
 #### Fields
 
-The field selection parameter in the MongoDB binding has the following syntax:
+The field selection parameter (called a _projection query in MongoDB) in the MongoDB binding has the following syntax:
 
-    name,age,shoeSize
+    name(1),age(1),shoeSize(1)
 
-Dot notation is not supported for field selection.
+The syntax is the name of the field, 1 for inclusion and 0 for exclusion.  This example would include just these three fields in the results.
+
+See [MongoDB collection.find()](http://docs.mongodb.org/manual/reference/method/db.collection.find/) for more details and restrictions for projection queries.
