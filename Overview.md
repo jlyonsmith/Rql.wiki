@@ -31,9 +31,13 @@ The syntax supports and range of data types.  These data types are a superset of
 | Double | Number | Double | Number | 3.1415<br/>-0.17 |
 | String | String | String | String | 'The quick brown fox' |
 | Id | String | RqlId | ObjectId | $01abc57173deaf310e270 | 
-| DateTime | String | RqlDateTime | ISODate | @2013-11-01T17:15:30Z | 
+| UTC DateTime | String | RqlDateTime | ISODate | @2013-11-01T17:15:30Z | 
 | Tuple | Array | Array<br/>List&lt;T&gt; | Array | (10,15,20,25) |
 
 All values in a tuple must be of the same type.
 
 The RQL compiler for the native database will typically try to convert parameters to the correct underlying data type for the database field.
+
+#### Sorting & Field Selection
+
+As well as the query language itself, RQL provides parsers for _sorting_ with the `SortSpecParser` class, and field selection with the `FieldSpecParser` class.  See the specific database driver implementations for more details.
