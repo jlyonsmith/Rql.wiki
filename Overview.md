@@ -1,4 +1,4 @@
-RQL is a functional style query syntax for use in REST API's.  RQL is introduced into an API call, conventionally with a `where` query parameter in the API URL.  
+RQL is a functional style query syntax for use in REST API's.  RQL is introduced into an API call, conventionally with a `where=` query parameter in the API URL.  
 
 Given an REST API that returns one or more _resources_ as an array of JSON objects, RQL filters that list of resources based on the values of the _fields_ in each JSON object in the resource array.
 
@@ -40,4 +40,4 @@ The RQL compiler for the native database will typically try to convert parameter
 
 #### Sorting & Field Selection
 
-As well as the query language itself, RQL provides parsers for _sorting_ with the `SortSpecParser` class, and field selection with the `FieldSpecParser` class.  See the specific database driver bindings for more details.
+As well as the query language itself, RQL provides parsers for _sorting_ with the `SortSpecParser` class, and _field selection_ with the `FieldSpecParser` class.  See the specific database driver bindings for more details.  By convention you add sorting with a `sortBy=` parameter and field selection with a `fields=` parameter.
