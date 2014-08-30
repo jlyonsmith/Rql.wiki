@@ -146,3 +146,19 @@ Returns `true` if the `field` is an array and contains exactly `num_elements`, `
 	size(items, 1)
 	
 Returns all resources with an `item` array field that is of size `1`.
+
+#### Sorting
+
+The sorting parameter in the MongoDB binding has the following syntax:
+
+    name(1),age(-1)
+
+This would request the results by sorted by name in ascending order, then age in descending order.  No specified sort order returns the resources in `$natural` order.
+
+#### Fields
+
+The field selection parameter in the MongoDB binding has the following syntax:
+
+    name,age,shoeSize
+
+Dot notation is not supported for field selection.
