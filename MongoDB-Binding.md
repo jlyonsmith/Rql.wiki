@@ -107,11 +107,11 @@ Returns `true` if _any_ of the `expr`'s evaluate to `true`, or are the constant 
 
 `inquery` performs a `query` on `resource` and returns a tuple of the `id` fields for the selected resources. If `field` _is not_ an array, `inquery` returns `true` if any `field` contains an id in the tuple, otherwise `false`.  If `field` _is_ an array, `inquery` returns `true` for resources for which `field` holds an array with at least one element from the id tuple, `false` otherwise.
 
-Example: The `place` field in our resource is a reference to into the `places` resources.  Each of the `places` resources contain a `region`, such as a city. To determine if this place is in the `Seattle` region the query would be:
+Example: The `place` field in our resource is a reference into the `places` resources.  Each of the `places` resources contain a `city`. To determine if this place is in the `Seattle` region the query would be:
 
-	inquery(place, places, eq(region,'Seattle'))
+	inquery(place, places, eq(city,'Seattle'))
 	
-This first selects all the `places` resources where the `region` field is equal to 'Seattle'. Then it becomes equivalent to an `in(id, ($123, $456, $789, ...))` operation, ultimately testing if the `place` is in Seattle.
+This first selects all the `places` resources where the `city` field is equal to 'Seattle'. Then it becomes equivalent to an `in(id, ($123, $456, $789, ...))` operation, ultimately testing if the `place` is in Seattle.
 
 Example: The `myblogs` field contains an array of ids referencing the `userblogs` resource.  The query,
 
