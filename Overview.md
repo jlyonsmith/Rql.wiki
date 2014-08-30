@@ -40,4 +40,4 @@ The RQL compiler for the native database will typically try to convert parameter
 
 #### Sorting & Field Selection
 
-As well as the query language itself, RQL provides parsers for _sorting_ with the `SortSpecParser` class, and field selection with the `FieldSpecParser` class.  See the specific database driver implementations for more details.
+As well as the query language itself, RQL provides parsers for _sorting_ with the `SortSpecParser` class, and field selection with the `FieldSpecParser` class.  See the specific database driver bindings for more details.
