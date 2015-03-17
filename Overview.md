@@ -26,6 +26,7 @@ The syntax supports and range of data types.  These data types are a superset of
 
 | RQL Type | JSON Type | .NET Type | BSON Type | RQL Example(s) |
 | -------- | --------- | --------- | --------- | -------------- |
+| Null | Null | Null | Null | null |
 | Boolean | Boolean | Boolean | Boolean | true<br/>false |
 | Integer | Number | Int32 | Number| 123<br/>-57 |
 | Double | Number | Double | Number | 3.1415<br/>-0.17 |
